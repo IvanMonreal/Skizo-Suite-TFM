@@ -2,7 +2,7 @@
 
 Este JSON en formato API procede del workflow `SKIZO_H3_Cambio.json` utilizado en la pestaña **Cambio · H3** de Skizo_Suite. Conserva sus 19 nodos, sus conexiones y los ajustes de resolución, duración, muestreo y exportación. La imagen y el vídeo de rodaje se han sustituido por referencias sintéticas y se ha incluido un prompt de sustitución de personaje para el ejemplo.
 
-Las dos LoRA de producción están desactivadas con fuerza cero. Sus nodos apuntan al archivo de la LoRA Turbo pública para que el grafo se pueda validar con los modelos listados aquí. La LoRA Turbo activa conserva su ajuste original. El vídeo de entrada contiene 141 fotogramas a 24 fps y una pista silenciosa. La imagen muestra al robot que sirve de referencia para sustituir al personaje.
+Los dos LoRAs de producción están desactivadas con fuerza cero. Sus nodos apuntan al archivo del LoRA Turbo pública para que el grafo se pueda validar con los modelos listados aquí. El LoRA Turbo activo conserva su ajuste original. Si no se activa el LoRa turbo, hay que ajustar el número de "steps" a 20. El vídeo de entrada contiene 141 fotogramas a 24 fps y una pista silenciosa. La imagen muestra al robot que sirve de referencia para sustituir al personaje.
 
 ## Requisitos
 
