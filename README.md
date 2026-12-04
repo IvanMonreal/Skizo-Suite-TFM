@@ -85,7 +85,7 @@ Las capturas proceden de Skizo_Suite. Se muestran con planos de ejemplo y con lo
 
 ## Evaluación
 
-El estudio compara tres versiones del cortometraje y examina aspectos como la duración de los planos, la continuidad temporal, la identidad visual y el ajuste al doblaje. También incorpora una comparación ciega. Las métricas describen diferencias entre versiones y la elección de las finales corresponde al equipo de producción.
+El estudio compara tres versiones del cortometraje y examina aspectos como la duración de los planos, la continuidad temporal, la identidad visual y el ajuste al doblaje. Incorpora una comparación entre la generación y el plano original par comprobar la fidelidad de movimientos y los diferentes timings. Las métricas describen diferencias entre versiones y la elección de las finales corresponde al equipo de producción.
 
 ## Contribución y alcance
 
