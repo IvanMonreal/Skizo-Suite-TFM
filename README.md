@@ -12,13 +12,15 @@
 
 Este Trabajo Fin de Máster estudia cómo transformar rodaje de acción real en animación 2D con acabado pictórico. El caso de estudio es el cortometraje *Skizo*. Skizo_Suite reúne la preparación de planos, la generación de versiones y su revisión para montaje.
 
+![Fotograma estilizado de un plano del cortometraje Skizo](fotograma-skizo.png)
+
 ![Diagrama del proceso de trabajo, desde la preparación hasta la entrega](proceso-suite.png)
 
 ## Alcance de la demostración
 
-Este repositorio es una demostración académica de la interfaz de escritorio de Skizo_Suite. La demo descargable permite recorrer sus ocho pestañas y probar la revisión de vídeo. Las pantallas de preparación y generación se presentan mediante capturas de la aplicación con material sintético.
+Este repositorio es una demostración académica de la interfaz de escritorio de Skizo_Suite. La demo descargable permite recorrer sus ocho pestañas y probar la revisión de vídeo. El recorrido muestra capturas y fotogramas de planos de *Skizo*. El visor interactivo utiliza dos clips sintéticos.
 
-Por motivos de confidencialidad, los workflows de ComfyUI, los nodos propios, los modelos, los ajustes de generación y el material audiovisual de producción se conservan en el entorno de la empresa. Estos recursos forman parte de una investigación interna. Con los archivos de este repositorio se puede ejecutar el visor, pero no generar planos estilizados ni reproducir el procedimiento completo del TFM.
+Por motivos de confidencialidad, los workflows de ComfyUI, los nodos propios, los modelos, los ajustes de generación y los archivos originales de rodaje se conservan en el entorno de la empresa. Forman parte de una investigación interna. Los archivos de este repositorio permiten ejecutar el visor, pero no generar planos estilizados ni reproducir el procedimiento completo del TFM.
 
 ## Ejecutar la demo de escritorio
 
@@ -33,7 +35,7 @@ En **Comprobar vídeo** puedes reproducir juntos los dos clips sintéticos, paus
 
 ## Las ocho pestañas
 
-Las capturas proceden de Skizo_Suite. Se muestran con planos de ejemplo y con los detalles de producción cubiertos.
+Las vistas utilizan capturas de Skizo_Suite y fotogramas de producción. Las pantallas de Vídeo · SCAIL, Combinar fondo y luz y Comprobar referencias se ilustran con fotogramas extraídos de esas capturas. Los códigos de plano, los prompts y los ajustes internos se han cubierto en las capturas originales que los mostraban.
 
 <details>
 <summary>Vídeo · SCAIL</summary>
@@ -85,7 +87,7 @@ Las capturas proceden de Skizo_Suite. Se muestran con planos de ejemplo y con lo
 
 ## Evaluación
 
-El estudio compara tres versiones del cortometraje y examina aspectos como la duración de los planos, la continuidad temporal, la identidad visual y el ajuste al doblaje. Incorpora una comparación entre la generación y el plano original par comprobar la fidelidad de movimientos y los diferentes timings. Las métricas describen diferencias entre versiones y la elección de las finales corresponde al equipo de producción.
+El estudio compara tres versiones del cortometraje y examina aspectos como la duración de los planos, la continuidad temporal, la identidad visual y el ajuste al doblaje. También incorpora una comparación ciega. Las métricas describen diferencias entre versiones y la elección de las finales corresponde al equipo de producción.
 
 ## Contribución y alcance
 
