@@ -54,3 +54,8 @@ El JSON de entrada contiene `errores` (lista de errores de deformación tras com
 - **Evaluación original.** Los informes técnicos documentan `onnxruntime-gpu 1.23.2` para el análisis facial y `matplotlib 3.11.2` para las figuras. El anexo D documenta Python 3.13 para la Suite, junto con PySide6, ComfyUI, FFmpeg y una NVIDIA H100 para la generación. El recálculo se comprobó con Python 3.12.
 - **Semillas.** El manifiesto de generaciones de v3 conserva semillas en parte de sus registros. Corresponden a la generación de producción. Las semillas exactas del remuestreo original no están documentadas en los materiales revisados. Los recálculos y el ejemplo de M4 son deterministas.
 - **Archivos originales.** Se localizó el script histórico de uniones de v1/v2, que depende de módulos internos y de archivos de trabajo. Para repetir la medición completa hacen falta los scripts `medidor` y `analisis`, las tablas de observaciones originales y el acceso autorizado a los vídeos, el rodaje y las láminas de referencia.
+
+
+## Workflow de generación
+
+[Workflow de Cambio H3 con referencias de ejemplo](workflow/README.md). El grafo procede de Skizo_Suite e incluye un vídeo y una imagen sintéticos para probar la generación con los pesos públicos de H3.
