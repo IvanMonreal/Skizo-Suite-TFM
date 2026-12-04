@@ -23,7 +23,7 @@ La Figura 6 del TFM muestra cuatro planos para ilustrar visualmente la evolució
 - **Duración.** En los nueve planos comparables antes del encaje, el error mediano fue de 2, 1 y 0 fotogramas en v1, v2 y v3, respectivamente. Frente a v2, v3 mejoró en siete planos y empató en dos. El contraste pareado de Wilcoxon con Holm dio *p* = 0,047.
 - **Uniones.** Se contabilizaron 21 uniones de 10 vídeos finales de v3. En las 20 alineadas con el rodaje, el cociente mediano de cambio de imagen frente a ese mismo instante del rodaje fue de 1,23. El cociente se conserva como dato exportado. La revisión a velocidad normal permite valorar la perceptibilidad del cambio.
 - **Selección.** La métrica de movimiento obtuvo un AUC medio de 0,63 al comparar la final con alternativas del mismo plano. Tras el ajuste de Holm, ninguna métrica distinguió las finales de forma concluyente.
-- **Coste.** Los subtotales suman 26,2 horas de cálculo, aproximadamente 10,8 horas registradas y 15,4 estimadas.
+- **Coste.** Los subtotales suman 26,2 horas de cálculo.
 
 Las comparaciones describen la evolución dentro de la producción de *Skizo*. Entre versiones cambiaron varios elementos del proceso a la vez, de modo que estas diferencias no aíslan el efecto de un modelo o de un ajuste.
 
