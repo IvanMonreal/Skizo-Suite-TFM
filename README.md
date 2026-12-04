@@ -14,18 +14,18 @@ Este Trabajo Fin de Máster estudia cómo transformar rodaje de acción real en 
 
 ![Diagrama del proceso de trabajo, desde la preparación hasta la entrega](proceso-suite.png)
 
-## Demo del visor
+## Visor de escritorio
 
-Descarga esta carpeta y abre `index.html` en el navegador. Elige un plano y una versión. Puedes reproducir la comparación, avanzar un fotograma a la vez y marcar una versión como final durante la sesión. Las escenas son animaciones sintéticas creadas para la demo y representan únicamente las funciones de revisión.
-
-`visor_qt.py` contiene una adaptación independiente del reproductor PySide6 de la Suite original. Para probarlo con dos vídeos locales, instala PySide6 y ejecuta:
+`visor_qt.py` adapta el reproductor PySide6 de Skizo_Suite para comparar dos vídeos en una ventana de escritorio. Descarga el repositorio y ejecuta desde la carpeta descomprimida:
 
 ```powershell
 python -m pip install PySide6
-python visor_qt.py original.mp4 version.mp4 --fps 24
+python visor_qt.py
 ```
 
-La demo web funciona sin dependencias, sin conexión y sin material del corto. La demostración del visor es independiente del sistema de generación. Los workflows de ComfyUI, los modelos, los nodos, los parámetros y el material audiovisual de producción se conservan en el entorno de la empresa.
+Al abrirse, el visor carga dos clips sintéticos para probar la reproducción, la pausa y el avance por fotogramas. Para comparar tus propios vídeos locales, ejecuta `python visor_qt.py original.mp4 version.mp4 --fps 24` e indica los fotogramas por segundo de los archivos.
+
+Esta versión de escritorio muestra el componente de revisión. Los workflows de ComfyUI, los modelos, los nodos propios, los ajustes de generación y el material audiovisual de la producción se conservan en el entorno de la empresa.
 
 ## Evaluación
 

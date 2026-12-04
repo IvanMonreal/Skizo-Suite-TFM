@@ -146,8 +146,9 @@ class Visor(QWidget):
         ms = 1000.0 / (self.fps or 24.0)
         actual = int(self.reproductor.position() / ms)
         destino = max(0, actual + n)
-        if self.fotogramas:
-            destino = min(destino, self.fotogramas - 1)
+        total = self.fotogramas or round(self.reproductor.duration() / ms)
+        if total:
+            destino = min(destino, total - 1)
         # medio fotograma dentro, para que el redondeo no caiga en el vecino
         self.reproductor.setPosition(int(destino * ms + ms / 2))
 
@@ -200,27 +201,37 @@ def main():
     from PySide6.QtWidgets import QApplication
 
     parser = argparse.ArgumentParser(description="Compara dos vídeos locales con el visor de Skizo_Suite.")
-    parser.add_argument("original", type=Path)
-    parser.add_argument("version", type=Path)
+    parser.add_argument("original", type=Path, nargs="?")
+    parser.add_argument("version", type=Path, nargs="?")
     parser.add_argument("--fps", type=float, default=24.0, help="Frecuencia de fotogramas de los dos vídeos.")
     args = parser.parse_args()
-    for ruta in (args.original, args.version):
+    if (args.original is None) != (args.version is None):
+        parser.error("indica dos vídeos o inicia sin argumentos para abrir la muestra")
+    muestra = args.original is None
+    carpeta = Path(__file__).resolve().parent
+    original = carpeta / "muestra-referencia.mp4" if muestra else args.original
+    version = carpeta / "muestra-version.mp4" if muestra else args.version
+    for ruta in (original, version):
         if not ruta.is_file():
             parser.error(f"el archivo no existe: {ruta}")
     if not 0 < args.fps < float("inf"):
         parser.error("--fps debe ser un número positivo y finito")
 
-    app = QApplication([])
+    app = QApplication.instance() or QApplication([])
     ventana = QWidget()
     ventana.setWindowTitle("Skizo_Suite · Visor de demostración")
-    columnas = QHBoxLayout(ventana)
-    for etiqueta, ruta in (("Original", args.original), ("Versión", args.version)):
+    contenido = QVBoxLayout(ventana)
+    if muestra:
+        contenido.addWidget(QLabel("Material sintético para probar la reproducción."))
+    columnas = QHBoxLayout()
+    contenido.addLayout(columnas)
+    for etiqueta, ruta in (("Referencia", original), ("Versión", version)):
         columna = QVBoxLayout()
         columna.addWidget(QLabel(etiqueta))
         visor = Visor(sonido=False)
         columna.addWidget(visor)
         columnas.addLayout(columna)
-        visor.poner(str(ruta), reproducir=False, fps=args.fps)
+        visor.poner(str(ruta), reproducir=False, fps=24.0 if muestra else args.fps)
     ventana.resize(1080, 420)
     ventana.show()
     return app.exec()
