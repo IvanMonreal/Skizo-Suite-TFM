@@ -16,20 +16,72 @@ Este Trabajo Fin de Máster estudia cómo transformar rodaje de acción real en 
 
 ## Alcance de la demostración
 
-Este repositorio es una demostración académica del visor de escritorio de Skizo_Suite. Permite abrir y comparar dos vídeos, pausar la reproducción y revisar el resultado fotograma a fotograma.
+Este repositorio es una demostración académica de la interfaz de escritorio de Skizo_Suite. La demo descargable permite recorrer sus ocho pestañas y probar la revisión de vídeo. Las pantallas de preparación y generación se presentan mediante capturas de la aplicación con material sintético.
 
 Por motivos de confidencialidad, los workflows de ComfyUI, los nodos propios, los modelos, los ajustes de generación y el material audiovisual de producción se conservan en el entorno de la empresa. Estos recursos forman parte de una investigación interna. Con los archivos de este repositorio se puede ejecutar el visor, pero no generar planos estilizados ni reproducir el procedimiento completo del TFM.
 
-## Visor de escritorio
+## Ejecutar la demo de escritorio
 
-`visor_qt.py` adapta el reproductor PySide6 de Skizo_Suite para comparar dos vídeos en una ventana de escritorio. Descarga el repositorio y ejecuta desde la carpeta descomprimida:
+Con Python 3 instalado, descarga el repositorio como ZIP, descomprímelo y ejecuta desde esa carpeta:
 
 ```powershell
 python -m pip install PySide6
-python visor_qt.py
+python suite_demo.py
 ```
 
-Al abrirse, el visor carga dos clips sintéticos para probar la reproducción, la pausa y el avance por fotogramas. Para comparar tus propios vídeos locales, ejecuta `python visor_qt.py original.mp4 version.mp4 --fps 24` e indica los fotogramas por segundo de los archivos.
+En **Comprobar vídeo** puedes reproducir juntos los dos clips sintéticos, pausarlos y avanzar o retroceder un fotograma. `visor_qt.py` adapta el reproductor original y también admite dos vídeos locales con `python visor_qt.py original.mp4 version.mp4 --fps 24`. Indica la frecuencia real de los archivos.
+
+## Las ocho pestañas
+
+Las capturas proceden de Skizo_Suite. Se muestran con planos de ejemplo y con los detalles de producción cubiertos.
+
+<details>
+<summary>Vídeo · SCAIL</summary>
+
+![Pestaña de vídeo con las entradas del plano y la imagen inicial](suite-01-video-scail.png)
+</details>
+
+<details>
+<summary>Imágenes · Qwen 2.1</summary>
+
+![Pestaña de selección de fotogramas y referencias visuales](suite-02-imagenes.png)
+</details>
+
+<details open>
+<summary>Vídeo largo · H3</summary>
+
+![Panel de preparación y revisión de un plano largo](suite-03-video-largo.png)
+</details>
+
+<details>
+<summary>Cambio · H3</summary>
+
+![Pestaña de preparación del cambio de personaje](suite-04-cambio.png)
+</details>
+
+<details>
+<summary>Cambio Luz</summary>
+
+![Pestaña Cambio Luz de Skizo_Suite](suite-05-cambio-luz.png)
+</details>
+
+<details>
+<summary>Combinar fondo y luz</summary>
+
+![Pestaña de composición de fondo e iluminación](suite-06-fondo-y-luz.png)
+</details>
+
+<details>
+<summary>Comprobar referencias</summary>
+
+![Galería de referencias por secuencia](suite-07-referencias.png)
+</details>
+
+<details open>
+<summary>Comprobar vídeo</summary>
+
+![Pestaña de revisión que agrupa el original y las versiones de cada plano](suite-08-comprobar-video.png)
+</details>
 
 ## Evaluación
 
