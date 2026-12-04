@@ -19,7 +19,7 @@ PESTANAS = (
     ("Imágenes · Qwen 2.1", "suite-02-imagenes.png"),
     ("Vídeo largo · H3", "suite-03-video-largo.png"),
     ("Cambio · H3", "suite-04-cambio.png"),
-    ("Cambio Luz", "suite-05-cambio-luz.png"),
+    ("Cambio de luz", "suite-05-cambio-luz.png"),
     ("Combinar fondo y luz", "suite-06-fondo-y-luz.png"),
     ("Comprobar referencias", "suite-07-referencias.png"),
 )

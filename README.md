@@ -35,7 +35,7 @@ En **Comprobar vídeo** puedes reproducir juntos los dos clips sintéticos, paus
 
 ## Las ocho pestañas
 
-Las vistas utilizan capturas de Skizo_Suite y fotogramas de producción. Las pantallas de Vídeo · SCAIL, Combinar fondo y luz y Comprobar referencias se ilustran con fotogramas extraídos de esas capturas. Los códigos de plano, los prompts y los ajustes internos se han cubierto en las capturas originales que los mostraban.
+Las vistas de Imágenes, Vídeo largo, Cambio H3, Cambio de luz y Comprobar vídeo son capturas de Skizo_Suite durante la producción. Las de Vídeo · SCAIL, Combinar fondo y luz y Comprobar referencias se han capturado en la Suite con un proyecto de muestra y fotogramas de producción.
 
 <details>
 <summary>Vídeo · SCAIL</summary>
@@ -62,9 +62,9 @@ Las vistas utilizan capturas de Skizo_Suite y fotogramas de producción. Las pan
 </details>
 
 <details>
-<summary>Cambio Luz</summary>
+<summary>Cambio de luz</summary>
 
-![Pestaña Cambio Luz de Skizo_Suite](suite-05-cambio-luz.png)
+![Pestaña Cambio de luz de Skizo_Suite](suite-05-cambio-luz.png)
 </details>
 
 <details>
