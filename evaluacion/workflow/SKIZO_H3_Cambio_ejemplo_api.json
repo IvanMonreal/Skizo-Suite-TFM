@@ -1,0 +1,293 @@
+{
+  "127": {
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Modelo H3 (ref2va)"
+    },
+    "inputs": {
+      "unet_name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "154": {
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA del personaje 1"
+    },
+    "inputs": {
+      "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "strength_model": 0.0,
+      "model": [
+        "127",
+        0
+      ]
+    }
+  },
+  "183": {
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA de cambio de personaje"
+    },
+    "inputs": {
+      "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "strength_model": 0.0,
+      "model": [
+        "154",
+        0
+      ]
+    }
+  },
+  "145": {
+    "class_type": "LoraLoaderModelOnly",
+    "_meta": {
+      "title": "LoRA turbo (4 pasos)"
+    },
+    "inputs": {
+      "lora_name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "strength_model": 1.0,
+      "model": [
+        "183",
+        0
+      ]
+    }
+  },
+  "128": {
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Qwen3-VL 32B (text encoder)"
+    },
+    "inputs": {
+      "clip_name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "type": "minimax",
+      "device": "default"
+    }
+  },
+  "119": {
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "VAE de video"
+    },
+    "inputs": {
+      "vae_name": "minimax_h3_video_vae_fp16.safetensors"
+    }
+  },
+  "120": {
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "VAE de audio"
+    },
+    "inputs": {
+      "vae_name": "minimax_h3_audio_vae_fp32.safetensors"
+    }
+  },
+  "147": {
+    "class_type": "VHS_LoadVideo",
+    "_meta": {
+      "title": "Video del plano (<Video 1> y su <Audio 1>)"
+    },
+    "inputs": {
+      "video": "demo_h3_rodaje.mp4",
+      "force_rate": 24,
+      "custom_width": 0,
+      "custom_height": 0,
+      "frame_load_cap": 0,
+      "skip_first_frames": 0,
+      "select_every_nth": 1,
+      "format": "AnimateDiff"
+    }
+  },
+  "149": {
+    "class_type": "VHS_VideoInfo",
+    "_meta": {
+      "title": "Lo que se ha cargado del video"
+    },
+    "inputs": {
+      "video_info": [
+        "147",
+        3
+      ]
+    }
+  },
+  "155": {
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Personaje 1 (<Picture 1>)"
+    },
+    "inputs": {
+      "image": "demo_h3_referencia.png"
+    }
+  },
+  "136": {
+    "class_type": "MiniMaxH3ReferenceToVideo",
+    "_meta": {
+      "title": "MiniMax H3 Reference to Video"
+    },
+    "inputs": {
+      "prompt": "Replace the walking person in <Video 1> with the small teal robot from <Picture 1>. Follow the same walk and body positions. Keep the mountain background, camera framing and lighting from <Video 1>. Keep the scene silent.",
+      "width": 1344,
+      "height": 768,
+      "length": 141,
+      "ref_image_size": "match",
+      "clip": [
+        "128",
+        0
+      ],
+      "vae": [
+        "119",
+        0
+      ],
+      "audio_vae": [
+        "120",
+        0
+      ],
+      "ref_images.ref_image_0": [
+        "155",
+        0
+      ],
+      "ref_videos.ref_video_0": [
+        "147",
+        0
+      ],
+      "ref_video_audios.ref_video_audio_0": [
+        "147",
+        2
+      ]
+    }
+  },
+  "126": {
+    "class_type": "BasicGuider",
+    "_meta": {
+      "title": "Basic Guider"
+    },
+    "inputs": {
+      "model": [
+        "145",
+        0
+      ],
+      "conditioning": [
+        "136",
+        0
+      ]
+    }
+  },
+  "123": {
+    "class_type": "KSamplerSelect",
+    "_meta": {
+      "title": "KSamplerSelect"
+    },
+    "inputs": {
+      "sampler_name": "res_multistep"
+    }
+  },
+  "124": {
+    "class_type": "BasicScheduler",
+    "_meta": {
+      "title": "BasicScheduler"
+    },
+    "inputs": {
+      "scheduler": "simple",
+      "steps": 4,
+      "denoise": 1,
+      "model": [
+        "145",
+        0
+      ]
+    }
+  },
+  "129": {
+    "class_type": "RandomNoise",
+    "_meta": {
+      "title": "RandomNoise"
+    },
+    "inputs": {
+      "noise_seed": 1
+    }
+  },
+  "125": {
+    "class_type": "SamplerCustomAdvanced",
+    "_meta": {
+      "title": "SamplerCustomAdvanced"
+    },
+    "inputs": {
+      "noise": [
+        "129",
+        0
+      ],
+      "guider": [
+        "126",
+        0
+      ],
+      "sampler": [
+        "123",
+        0
+      ],
+      "sigmas": [
+        "124",
+        0
+      ],
+      "latent_image": [
+        "136",
+        1
+      ]
+    }
+  },
+  "122": {
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    },
+    "inputs": {
+      "samples": [
+        "125",
+        0
+      ],
+      "vae": [
+        "119",
+        0
+      ]
+    }
+  },
+  "186": {
+    "class_type": "ImageFromBatch",
+    "_meta": {
+      "title": "Recorte a los fotogramas cargados"
+    },
+    "inputs": {
+      "image": [
+        "122",
+        0
+      ],
+      "batch_index": 0,
+      "length": [
+        "149",
+        6
+      ]
+    }
+  },
+  "190": {
+    "class_type": "VHS_VideoCombine",
+    "_meta": {
+      "title": "Guardar el video (h264, con el audio del original)"
+    },
+    "inputs": {
+      "images": [
+        "186",
+        0
+      ],
+      "audio": [
+        "147",
+        2
+      ],
+      "frame_rate": 24,
+      "loop_count": 0,
+      "filename_prefix": "Skizo/h3_cambio",
+      "format": "video/h264-mp4",
+      "pix_fmt": "yuv420p",
+      "crf": 12,
+      "save_metadata": true,
+      "trim_to_audio": false,
+      "pingpong": false,
+      "save_output": true
+    }
+  }
+}
